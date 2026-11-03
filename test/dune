@@ -4,4 +4,4 @@
    hardcaml hardcaml_event_driven_sim hardcaml_step_testbench
    hardcaml_waveterm sexp_pretty stdio)
  (preprocess
-  (pps ppx_hardcaml ppx_jane)))
+  (pps ppx_hardcaml ppx_jane -compare-require-explicit-locality)))

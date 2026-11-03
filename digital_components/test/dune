@@ -3,4 +3,4 @@
  (libraries digital_components expect_test_helpers_base
    expect_test_helpers_core stdio)
  (preprocess
-  (pps ppx_jane)))
+  (pps ppx_jane -compare-require-explicit-locality)))

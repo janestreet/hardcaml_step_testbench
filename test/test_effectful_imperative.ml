@@ -64,13 +64,13 @@ module%test _ = struct
         testbench (Cyclesim.inputs simulator) (Cyclesim.outputs simulator) handler)
     in
     print_s [%message (result : int * string)];
-    Waveform.print ~wave_width:2 waves;
+    Waveform.print ~wave_scale:2 waves;
     [%expect
       {|
       (result (10 hello!!!))
       ┌Signals────────┐┌Waves──────────────────────────────────────────────┐
-      │clock          ││┌──┐  ┌──┐  ┌──┐  ┌──┐  ┌──┐  ┌──┐  ┌──┐  ┌──┐  ┌──│
-      │               ││   └──┘  └──┘  └──┘  └──┘  └──┘  └──┘  └──┘  └──┘  │
+      │clock          ││───┐  ┌──┐  ┌──┐  ┌──┐  ┌──┐  ┌──┐  ┌──┐  ┌──┐     │
+      │               ││   └──┘  └──┘  └──┘  └──┘  └──┘  └──┘  └──┘  └──   │
       │enable         ││      ┌─────────────────┐     ┌─────────────────   │
       │               ││──────┘                 └─────┘                    │
       │               ││──────┬───────────┬─────────────────┬───────────   │
@@ -115,12 +115,12 @@ module%test _ = struct
       let simulator = Sim.create create in
       let waves, simulator = Cyclesim.Waveform.create simulator in
       Step.run_until_finished () ~simulator ~testbench:(fun h -> testbench simulator h);
-      Waveform.print ~wave_width:2 waves;
+      Waveform.print ~wave_scale:2 waves;
       [%expect
         {|
         ┌Signals────────┐┌Waves──────────────────────────────────────────────┐
-        │clock          ││┌──┐  ┌──┐  ┌──┐  ┌──┐  ┌──┐  ┌──┐  ┌──┐  ┌──┐  ┌──│
-        │               ││   └──┘  └──┘  └──┘  └──┘  └──┘  └──┘  └──┘  └──┘  │
+        │clock          ││───┐  ┌──┐  ┌──┐  ┌──┐  ┌──┐  ┌──┐  ┌──┐           │
+        │               ││   └──┘  └──┘  └──┘  └──┘  └──┘  └──┘  └──         │
         │enable         ││──────────────────────────────────────────         │
         │               ││                                                   │
         │               ││──────┬─────┬─────┬─────┬─────────────────         │
@@ -160,12 +160,12 @@ module%test _ = struct
        with
        | None -> ()
        | Some _ -> failwith "expected timeout from a forever task!");
-      Waveform.print ~wave_width:2 waves;
+      Waveform.print ~wave_scale:2 waves;
       [%expect
         {|
         ┌Signals────────┐┌Waves──────────────────────────────────────────────┐
-        │clock          ││┌──┐  ┌──┐  ┌──┐  ┌──┐  ┌──┐  ┌──┐  ┌──┐  ┌──┐  ┌──│
-        │               ││   └──┘  └──┘  └──┘  └──┘  └──┘  └──┘  └──┘  └──┘  │
+        │clock          ││───┐  ┌──┐  ┌──┐  ┌──┐  ┌──┐                       │
+        │               ││   └──┘  └──┘  └──┘  └──┘  └──                     │
         │enable         ││──────────────────────────────                     │
         │               ││                                                   │
         │               ││──────┬─────┬─────┬─────┬─────                     │
