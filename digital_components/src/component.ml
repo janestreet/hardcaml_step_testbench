@@ -237,10 +237,8 @@ module Flip_flop_with_load_enable = struct
       { input : bool
       ; load_enable : bool
       }
-    [@@deriving compare ~localize, sexp_of]
+    [@@deriving compare ~localize, equal ~localize, sexp_of]
 
-    let%template[@mode m = local] equal = ([%compare.equal: t] [@mode.explicit m])
-    let%template equal = [%eta2 equal [@mode local]]
     let undefined = { input = Data.Bool.undefined; load_enable = Data.Bool.undefined }
   end
 
@@ -282,10 +280,7 @@ module Flip_flop_with_load_enable_and_reset = struct
       ; load_enable : bool
       ; reset : bool
       }
-    [@@deriving compare ~localize, sexp_of]
-
-    let%template[@mode m = local] equal = ([%compare.equal: t] [@mode.explicit m])
-    let%template equal = [%eta2 equal [@mode local]]
+    [@@deriving compare ~localize, equal ~localize, sexp_of]
 
     let undefined =
       { input = Data.Bool.undefined

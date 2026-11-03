@@ -233,7 +233,7 @@ let%expect_test "Spawn tasks sequentially which set the same input." =
     │q              ││ FF     │00             │01     │FF     │00        │
     │               ││────────┴───────────────┴───────┴───────┴──────────│
     └───────────────┘└───────────────────────────────────────────────────┘
-    a8fdb200e2f8f0bcfadf037cdab1139d
+    0b3050c259f9ea9622b758e0596c92bf
     |}];
   test false;
   [%expect
@@ -246,7 +246,7 @@ let%expect_test "Spawn tasks sequentially which set the same input." =
     │q              ││ FF     │00             │01     │FF     │00        │
     │               ││────────┴───────────────┴───────┴───────┴──────────│
     └───────────────┘└───────────────────────────────────────────────────┘
-    a8fdb200e2f8f0bcfadf037cdab1139d
+    0b3050c259f9ea9622b758e0596c92bf
     |}]
 ;;
 

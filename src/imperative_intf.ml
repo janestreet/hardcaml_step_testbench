@@ -54,7 +54,7 @@ module type S = sig
       :  created_at:[%call_pos]
       -> period:int
       -> update_children_after_finish:bool
-      -> (local_ Handler.t -> 'a)
+      -> (Handler.t @ local -> 'a)
       -> (O_data.t, unit) Component.t
          * ('a, unit) Step_effect.Component_finished.t Step_effect.Event.t
 

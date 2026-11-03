@@ -100,8 +100,7 @@ struct
     module Hierarchy_fifo = struct
       module I = struct
         type 'a t =
-          { clock : 'a
-          ; clear : 'a
+          { clocking : 'a Clocking.t
           ; wr : 'a
           ; rd : 'a
           ; d : 'a [@bits 8]
@@ -123,8 +122,7 @@ struct
             ~scope
             ~showahead:true
             ~capacity:16
-            ~clock:i.clock
-            ~clear:i.clear
+            ~clocking:i.clocking
             ~wr:i.wr
             ~d:i.d
             ~rd:i.rd
@@ -169,8 +167,7 @@ struct
       let fifo =
         Hierarchy_fifo.hierarchical
           scope
-          { clock = clock_read
-          ; clear
+          { clocking = { clock = clock_read; clear }
           ; wr
           ; d =
               reg_fb spec_write ~clear_to:(one 8) ~enable:wr ~width:8 ~f:(fun d ->
