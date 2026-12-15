@@ -32,7 +32,7 @@ module type S = sig
   (** Launch a new task within the current simulation step. *)
   val spawn : ('a, ('a, unit) finished_event) spawn
 
-  (** Similar to [spawn], but ignored the finished_event return value *)
+  (** Similar to [spawn], but ignores the finished_event return value *)
   val spawn' : ('a, unit) spawn
 
   (** Wait for the given event to occur, and extract its return value. *)
@@ -79,13 +79,13 @@ module type S = sig
       (** Executes the simulation up to synchronization point.
 
           Note that calling [step] on a finished testbench is NOT a no-op when
-          [update_children_after_finished] is set to true. Doing this will result in the
+          [update_children_after_finish] is set to true. Doing this will result in the
           spawned children tasks being run even when the testbench finished. *)
       val step : ?show_steps:bool -> 'a t -> 'a Result.t
 
       (** Returns true if the testbench has already completed. When this returns true,
-          [step] is guranteed to return [Finished _]. Note that the converse is not true
-          -- even if the evaluator hasn't finished, the next call to [step] could cause is
+          [step] is guaranteed to return [Finished _]. Note that the converse is not true
+          -- even if the evaluator hasn't finished, the next call to [step] could cause it
           to transition to a Finished state. *)
       val is_finished : _ t -> bool
     end
