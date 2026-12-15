@@ -1,6 +1,6 @@
 (** Common testbench API between simulators.
 
-    Testbenches written against this API make may be used with either cyclesim or
+    Testbenches written against this API may be used with either cyclesim or
     event_driven_sim. *)
 
 open Core
@@ -58,7 +58,7 @@ module type S = sig
   (** Launch a new task within the current simulation step. *)
   val spawn : ('a, ('a, I_data.t) finished_event) spawn
 
-  (** Similar to [spawn], but ignored the finished_event return value *)
+  (** Similar to [spawn], but ignores the finished_event return value *)
   val spawn' : ('a, unit) spawn
 
   (** [merge_inputs ~parent ~child] merges the child inputs into the parent. If a child
@@ -78,10 +78,10 @@ module type S = sig
       [inputs] and [outputs] arguments should construct [I_data.t] and [O_data.t] from the
       types of the child testbench.
 
-      See documentation of [spawn] for an explaination of [update_children_after_finish]. *)
+      See documentation of [spawn] for an explanation of [update_children_after_finish]. *)
   val spawn_io : ('a, 'i, 'o, ('a, I_data.t) finished_event) spawn_io
 
-  (** Similar to [spawn_io], but ignored the finished_event return value *)
+  (** Similar to [spawn_io], but ignores the finished_event return value *)
   val spawn_io' : ('a, 'i, 'o, unit) spawn_io
 
   (** Create io ports to be used with [spawn_from_imperative] from a simulator. *)

@@ -59,7 +59,7 @@ module Module = struct
 end
 
 module type Component = sig
-  (** [t] is mostly abstract, but we expose is as a constructor so that the type checker
+  (** [t] is mostly abstract, but we expose it as a constructor so that the type checker
       knows that [t] is injective. *)
   type ('i, 'o) t_
 
@@ -91,7 +91,7 @@ module type Component = sig
       [update_state] and then [output], pairing the input of that step with the output. *)
   val run_with_inputs : ('i, 'o) t -> 'i list -> ('i * 'o) list
 
-  (** Remove all children that has finished *)
+  (** Remove all children that have finished *)
   val prune_children : ('i, 'o) t -> unit
 
   (** Whether the component has any children *)

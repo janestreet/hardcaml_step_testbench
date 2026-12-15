@@ -1,4 +1,4 @@
-(** An effectful interface for step-based computations. The computation are expressed as
+(** An effectful interface for step-based computations. The computations are expressed as
     [(('i, 'o) Handler.t @ local -> 'a)].
 
     The [next_step] operation finishes the current step and pauses until the next step.
